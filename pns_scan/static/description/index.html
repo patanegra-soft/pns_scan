@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="tdm-reservation" content="0"/>
+<title>Scans</title>
+</head>
+<body>
+<style>
+.pns-apps * { box-sizing: border-box !important }
+.pns-apps-card p:last-child { margin-bottom: 0 !important }
+.pns-apps-grid li:last-child { margin-bottom: 0 !important }
+.pns-apps tr:nth-child(even) td { background: #eef3f9 !important }
+@media (min-width: 700px) {
+  .pns-apps-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 28px !important }
+
+  }
+</style>
+<div class="pns-apps" style="--apps-brand: #875A7B; --apps-accent: #C4A35A; --apps-ink: #2B2A29; --apps-muted: #5c6570; --apps-line: #d7deea; --apps-paper: #f4f7fb; max-width: 820px; margin: 0 auto; padding: 28px 20px 40px; color: var(--apps-ink); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.55">
+  <header class="pns-apps-hero" style="text-align: center; padding: 8px 0 28px; border-bottom: 4px solid var(--apps-accent)">
+    <img src="icon.png" alt="Scans" style="width: 112px; height: 112px; border-radius: 26px; border: 3px solid var(--apps-brand); background-color: #fff; display: block; margin: 0 auto 16px" />
+    <h1 style="margin: 0 0 8px; color: var(--apps-brand); font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em">Scans</h1>
+    <p style="margin: 0 auto; max-width: 36em; color: var(--apps-muted); font-size: 1.05rem">The register of documents someone hands in, and what came out of each.</p>
+  </header>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">Where to configure</h2>
+    <p style="margin: 0 0 10px">
+      Nothing to set up. The register is the <strong>Scans</strong> app, for every internal user.
+      Each person sees what they handed in. Whoever manages a kind of document sees every
+      document of that kind: the kind says which group manages it. The administrator sees all.
+    </p>
+  </section>
+
+  <section class="pns-apps-card alt" style="margin-top: 22px; padding: 20px 22px 18px; border: 1px solid var(--apps-line); border-radius: 14px; background: var(--apps-paper)">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">What it is</h2>
+    <p style="margin: 0 0 10px">
+      A witness of the documents someone hands in to be turned into something: a ticket,
+      a bill, a paper work report. They come from the phone, the chat or a trade app.
+      This module names no kind and no door: another module plugs its own in.
+    </p>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">What it does</h2>
+    <div class="pns-apps-grid" style="display: block">
+      <ul style="margin: 0; padding-left: 1.15em">
+        <li style="margin: 0 0 10px"><strong>Each document</strong> &mdash; the pages, who handed it in and when, through where, of which kind, what was read, the status and a link to what came out.</li>
+        <li style="margin: 0 0 10px"><strong>Status</strong> &mdash; Received, Read, Converted, Error or Discarded. The system writes it; nobody changes it by hand.</li>
+      </ul>
+      <ul style="margin: 0; padding-left: 1.15em">
+        <li style="margin: 0 0 10px"><strong>Plug</strong> &mdash; a model that inherits <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">scan.kind.mixin</code> is a kind, and names the group that manages it.</li>
+        <li style="margin: 0 0 10px"><strong>Rights</strong> &mdash; opening what came out asks for the rights on that record.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">What it does not do</h2>
+    <ul>
+      <li>Read a document: each door reads it with its own AI chain.</li>
+      <li>Post a bill or make a task: that is the module of each kind, in its own menu.</li>
+      <li>Keep every picture sent to the AI: a photo sent to ask something is not a document handed in.</li>
+    </ul>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">How to install</h2>
+    <ol class="pns-apps-steps" style="margin: 0; padding-left: 1.2em">
+      <li style="margin: 0 0 8px">Install <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">pns_scan</code>. It brings <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">pns_base</code> if it is not there yet.</li>
+      <li style="margin: 0 0 8px">Install the module of a kind (supplier receipts, work reports). Its documents start to show up in <strong>Scans</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">Odoo versions</h2>
+    <p class="pns-apps-series" style="margin: 0 0 10px">
+      <span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">14.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">15.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">16.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">17.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">18.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">19.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">20.0</span>
+    </p>
+    <p style="margin: 0 0 10px">
+      Each one tested, with its flat branch.
+      Odoo 13 and older are not supported: Patanegra Soft Suite starts where
+      its AI can run (OWL for the chat, Python 3.7 for the engine).
+    </p>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">Source code</h2>
+    <p style="margin: 0 0 10px">On GitHub: <a href="https://github.com/patanegra-soft/pns_scan">patanegra-soft/pns_scan</a>.</p>
+    <ul>
+      <li><code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">main</code> is one tree for every series: shared code in <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">common/</code> and one stack per OWL generation (<code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">owl1</code> for Odoo 14 and 15, <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">owl2</code> for 16 to 19, <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">owl3</code> for 20). Clone it to maintain several Odoo versions from one place.</li>
+      <li><code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">./install_flat.sh 19.0 &lt;dir&gt;</code> builds the flat module of a series. The branches <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">14.0</code> to <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">20.0</code> are that result, ready for the addons path.</li>
+      <li>Tests without a database (<code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">unit_tests/</code>, pytest) live in <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">main</code>.</li>
+    </ul>
+    <p style="margin: 0 0 10px">Bugs: an issue, with the bug form. Ideas and questions: Discussions.</p>
+  </section>
+
+  <section class="pns-apps-card alt" style="margin-top: 22px; padding: 20px 22px 18px; border: 1px solid var(--apps-line); border-radius: 14px; background: var(--apps-paper)">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">License</h2>
+    <p class="pns-apps-foot" style="margin-top: 18px; color: var(--apps-muted); font-size: 0.92rem; margin: 0 0 10px">Part of Patanegra Soft Suite.</p>
+    <p class="pns-apps-foot" style="margin-top: 18px; color: var(--apps-muted); font-size: 0.92rem; margin: 0 0 10px">
+      <a href="https://patanegra.com" style="color: var(--apps-brand)">PATANEGRA Soft</a>&trade;
+      &mdash; Apache License 2.0 (OSI approved). See <a href="LICENSE" style="color: var(--apps-brand)">LICENSE</a>
+      and <a href="NOTICE" style="color: var(--apps-brand)">NOTICE</a>.
+      PATANEGRA Soft and PATANEGRA Soft Suite are trademarks of
+      PATANEGRA Soft SL. The Apache license does not grant trademark rights.
+    </p>
+  </section>
+</div>
+</body>
+</html>

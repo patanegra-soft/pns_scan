@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="scan_document_tree" model="ir.ui.view">
+        <field name="name">scan.document.tree</field>
+        <field name="model">scan.document</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false"
+                  decoration-danger="state == 'error'"
+                  decoration-muted="state == 'discarded'"
+                  decoration-success="state == 'converted'">
+                <field name="delivered_at" optional="show"/>
+                <field name="name" optional="show"/>
+                <field name="kind_model" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="door" optional="hide"/>
+                <field name="state" optional="show"/>
+                <field name="result_name" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="scan_document_form" model="ir.ui.view">
+        <field name="name">scan.document.form</field>
+        <field name="model">scan.document</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="received,read,converted"/>
+                </header>
+                <sheet>
+                    <field name="has_document" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_document" type="object" class="oe_stat_button"
+                                icon="fa-file-text-o" attrs="{'invisible': [('has_document', '=', False)]}">
+                            <div class="o_stat_info">
+                                <field name="document_label" class="o_stat_value"/>
+                                <field name="document_name" class="o_stat_text"/>
+                            </div>
+                        </button>
+                        <button name="action_open_result" type="object" class="oe_stat_button"
+                                icon="fa-check-square-o" attrs="{'invisible': [('result_name', '=', False)]}">
+                            <div class="o_stat_info">
+                                <field name="result_label" class="o_stat_value"/>
+                                <field name="result_name" class="o_stat_text"/>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind_model"/>
+                            <field name="user_id"/>
+                            <field name="delivered_at"/>
+                            <field name="door"/>
+                        </group>
+                        <group>
+                            <field name="error" attrs="{'invisible': [('error', '=', False)]}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="reading" string="Reading" attrs="{'invisible': [('reading', '=', False)]}">
+                            <field name="reading"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="scan_document_search" model="ir.ui.view">
+        <field name="name">scan.document.search</field>
+        <field name="model">scan.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="kind_model"/>
+                <filter name="mine" string="Mine" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="pending" string="Pending" domain="[('state', 'in', ('received', 'read'))]"/>
+                <filter name="converted" string="Converted" domain="[('state', '=', 'converted')]"/>
+                <filter name="error" string="Error" domain="[('state', '=', 'error')]"/>
+                <filter name="discarded" string="Discarded" domain="[('state', '=', 'discarded')]"/>
+                <separator/>
+                <filter name="by_kind" string="Kind" context="{'group_by': 'kind_model'}"/>
+                <filter name="by_user" string="Handed in by" context="{'group_by': 'user_id'}"/>
+                <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_scan_documents" model="ir.actions.act_window">
+        <field name="name">Scans</field>
+        <field name="res_model">scan.document</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="scan_document_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing handed in yet</p>
+            <p>The documents you hand in from the phone or the chat show up here, with what came out of them.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_scan_document_user,scan.document user,model_scan_document,base.group_user,1,0,0,0
+access_scan_document_system,scan.document system,model_scan_document,base.group_system,1,1,1,1

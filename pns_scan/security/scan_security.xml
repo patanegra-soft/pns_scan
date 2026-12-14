@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Who sees which scans. Rules of the same group add up: one sees their own,
+    and every scan of a kind they manage. The kind says which group manages it.
+-->
+<odoo>
+    <record id="rule_scan_document_own" model="ir.rule">
+        <field name="name">Scans: my own</field>
+        <field name="model_id" ref="model_scan_document"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_scan_document_managed" model="ir.rule">
+        <field name="name">Scans: the kinds I manage</field>
+        <field name="model_id" ref="model_scan_document"/>
+        <field name="domain_force">[('kind_model', 'in', user.scan_managed_kinds())]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_scan_document_system" model="ir.rule">
+        <field name="name">Scans: all, for the administrator</field>
+        <field name="model_id" ref="model_scan_document"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+    <record id="rule_scan_document_company" model="ir.rule">
+        <field name="name">Scans: my companies</field>
+        <field name="model_id" ref="model_scan_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

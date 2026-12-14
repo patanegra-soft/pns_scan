@@ -1,0 +1,201 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pns_scan
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:00:00+0000\n"
+"PO-Revision-Date: 2026-12-06 12:00:00+0000\n"
+"Last-Translator: PATANEGRA Soft\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pns_scan
+#: model:ir.model,name:pns_scan.model_scan_document
+msgid "Scan"
+msgstr "Escaneo"
+
+#. module: pns_scan
+#: model:ir.model,name:pns_scan.model_scan_kind_mixin
+msgid "Scan document kind"
+msgstr "Tipo de documento escaneado"
+
+#. module: pns_scan
+#: model:ir.actions.act_window,name:pns_scan.action_scan_documents
+#: model:ir.ui.menu,name:pns_scan.menu_scan_documents
+#: model:ir.ui.menu,name:pns_scan.menu_scan_root
+msgid "Scans"
+msgstr "Escaneos"
+
+#. module: pns_scan
+#: code:addons/pns_scan/models/scan_document.py:0
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__name
+msgid "Document"
+msgstr "Documento"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__user_id
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_search
+msgid "Handed in by"
+msgstr "Entregado por"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__delivered_at
+msgid "Handed in on"
+msgstr "Entregado el"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__door
+msgid "Came through"
+msgstr "Llegó por"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__kind_model
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_search
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__attachment_ids
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_form
+msgid "Pages"
+msgstr "Páginas"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__reading
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_form
+msgid "Reading"
+msgstr "Lectura"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__state
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__error
+#: model:ir.model.fields.selection,name:pns_scan.selection__scan_document__state__error
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_search
+msgid "Error"
+msgstr "Error"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__result_model
+msgid "Result model"
+msgstr "Modelo del resultado"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__result_id
+msgid "Result ID"
+msgstr "ID del resultado"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__result_name
+msgid "Result"
+msgstr "Resultado"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: pns_scan
+#: model:ir.model.fields.selection,name:pns_scan.selection__scan_document__state__received
+msgid "Received"
+msgstr "Recibido"
+
+#. module: pns_scan
+#: model:ir.model.fields.selection,name:pns_scan.selection__scan_document__state__read
+msgid "Read"
+msgstr "Leído"
+
+#. module: pns_scan
+#: model:ir.model.fields.selection,name:pns_scan.selection__scan_document__state__converted
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_search
+msgid "Converted"
+msgstr "Convertido"
+
+#. module: pns_scan
+#: model:ir.model.fields.selection,name:pns_scan.selection__scan_document__state__discarded
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_search
+msgid "Discarded"
+msgstr "Descartado"
+
+#. module: pns_scan
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_search
+msgid "Mine"
+msgstr "Míos"
+
+#. module: pns_scan
+#: model_terms:ir.ui.view,arch_db:pns_scan.scan_document_search
+msgid "Pending"
+msgstr "Pendientes"
+
+#. module: pns_scan
+#: model_terms:ir.actions.act_window,help:pns_scan.action_scan_documents
+msgid "Nothing handed in yet"
+msgstr "Todavía no has entregado nada"
+
+#. module: pns_scan
+#: model_terms:ir.actions.act_window,help:pns_scan.action_scan_documents
+msgid ""
+"The documents you hand in from the phone or the chat show up here, with "
+"what came out of them."
+msgstr ""
+"Los documentos que entregas desde el teléfono o el chat aparecen aquí, con "
+"lo que salió de cada uno."
+
+#. module: pns_scan
+#: code:addons/pns_scan/models/scan_document.py:0
+msgid "There is nothing you can open from this scan."
+msgstr "No hay nada que puedas abrir desde este escaneo."
+
+#. module: pns_scan
+#: code:addons/pns_scan/models/scan_document.py:0
+msgid "That is not a document kind: %s"
+msgstr "Eso no es un tipo de documento: %s"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__result_label
+msgid "Result kind"
+msgstr "Tipo del resultado"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__document_name
+msgid "Document record"
+msgstr "Registro del documento"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__document_label
+msgid "Document kind"
+msgstr "Tipo del documento"
+
+#. module: pns_scan
+#: model:ir.model.fields,field_description:pns_scan.field_scan_document__has_document
+msgid "Has document"
+msgstr "Tiene documento"
+
+#. module: pns_scan
+#: code:addons/pns_scan/models/scan_document.py:0
+#, python-format
+msgid "Handed in through: %s"
+msgstr "Entregado por: %s"
+
+#. module: pns_scan
+#: code:addons/pns_scan/models/scan_document.py:0
+#, python-format
+msgid "Added to what was handed in."
+msgstr "Añadido a lo entregado."
+
+#. module: pns_scan
+#: code:addons/pns_scan/models/scan_document.py:0
+#, python-format
+msgid "Read again without result: %s"
+msgstr "Leído otra vez sin resultado: %s"
